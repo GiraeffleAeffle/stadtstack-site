@@ -2,7 +2,6 @@ hosts:
   site:
     - stadtstack.eu
     - www.stadtstack.eu
-  roebel: roebel.stadtstack.eu
 image:
   repository: ghcr.io/giraeffleaeffle/stadtstack-site
   # Stadtstack contact email update, image workflow 44622289462, source a07aa23f1eb15df6707442a131cb4fb027241643.

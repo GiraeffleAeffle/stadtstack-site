@@ -2,7 +2,7 @@
 
 An interactive, bilingual architecture model for cities that share infrastructure, make informed decisions, and learn from outcomes.
 
-Live at https://stadtstack.eu since 30 September 2026, on the owner's Talos cluster (Helm release `stadtstack-site`). `www.stadtstack.eu` redirects to the apex and `roebel.stadtstack.eu` to the Röbel pilot apps.
+Live at https://stadtstack.eu since 30 September 2026, on the owner's Talos cluster (Helm release `stadtstack-site`). `www.stadtstack.eu` redirects to the apex.
 
 ## Explore
 
@@ -42,7 +42,7 @@ See [the design rationale](docs/overview-proposal.md) for the 17-to-4 mapping an
 
 ## Publish
 
-`npm run build` runs `next build --webpack` and exports static files to `out/`. The site needs no application server, external fonts or private build values. The image serves the apex and redirects `www` and the Röbel pilot host with a non-root, read-only nginx runtime.
+`npm run build` runs `next build --webpack` and exports static files to `out/`. The site needs no application server, external fonts or private build values. The image serves the apex and redirects `www` with a non-root, read-only nginx runtime.
 
 CI validates dependencies, lint, TypeScript and the export. The Image workflow runs for `image-*` tags (or manually), builds linux/amd64 and publishes `ghcr.io/giraeffleaeffle/stadtstack-site`. Pin the printed digest before deployment; empty digests fail rendering deliberately. See [deployment instructions](deploy/README.md). No cluster or DNS mutation is performed by the build.
 
