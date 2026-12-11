@@ -75,7 +75,7 @@ kc apply --server-side --field-manager=stadtstack-site-apply -f namespace.yaml
 hf apply
 kc -n "$NAMESPACE" rollout status deployment/stadtstack-site --timeout=180s
 # Certificate readiness is reported separately: rollout does not prove public HTTPS.
-for certificate in stadtstack-site-tls stadtstack-roebel-redirect-tls; do
+for certificate in stadtstack-site-tls; do
   if ! kc -n "$NAMESPACE" wait --for=condition=Ready "certificate/$certificate" --timeout=180s; then
     printf 'Certificate %s is not Ready; inspect issuance before declaring the site live.\n' "$certificate" >&2
     exit 1

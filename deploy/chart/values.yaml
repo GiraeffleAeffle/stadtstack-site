@@ -5,7 +5,6 @@ hosts:
   site:
     - stadtstack.eu
     - www.stadtstack.eu
-  roebel: roebel.stadtstack.eu
 resources:
   requests:
     cpu: 50m
