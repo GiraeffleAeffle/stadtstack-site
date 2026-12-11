@@ -9,6 +9,9 @@ metadata:
     haproxy-ingress.github.io/limit-connections: "5"
     haproxy-ingress.github.io/proxy-body-size: 16k
     haproxy-ingress.github.io/hsts-max-age: "31536000"
+    # STAD-223 step 4 (11.12.): Coraza + CRS WAF in detection mode (logs only, never blocks).
+    haproxy-ingress.github.io/waf: modsecurity
+    haproxy-ingress.github.io/waf-mode: detect
 spec:
   ingressClassName: haproxy
   tls:
