@@ -22,6 +22,10 @@ data:
     enable-signup: false
     enable-login: true
     log-level: warn
+    # STAD-223 (11.12.): ntfy sits behind HAProxy (client address via the Hetzner LB's PROXY protocol). Without this
+    # every visitor has HAProxy's address and shares one rate limit; with it ntfy takes the right-most X-Forwarded-For
+    # address, the one HAProxy appends, so a client cannot choose its own by sending the header.
+    behind-proxy: true
 ---
 apiVersion: apps/v1
 kind: Deployment
