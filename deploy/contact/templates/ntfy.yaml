@@ -113,6 +113,11 @@ metadata:
   name: stadtstack-contact-ntfy
   annotations:
     haproxy-ingress.github.io/ssl-redirect: "true"
+    # STAD-223 phase B (11.12.): subscribers hold a few connections each; publish bodies are short (no attachments).
+    haproxy-ingress.github.io/limit-rps: "60"
+    haproxy-ingress.github.io/limit-connections: "60"
+    haproxy-ingress.github.io/proxy-body-size: 1m
+    haproxy-ingress.github.io/hsts-max-age: "31536000"
 spec:
   ingressClassName: haproxy
   tls:

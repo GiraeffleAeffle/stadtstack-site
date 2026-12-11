@@ -4,6 +4,11 @@ metadata:
   name: stadtstack-contact
   annotations:
     haproxy-ingress.github.io/ssl-redirect: "true"
+    # STAD-223 phase B (11.12.): the form posts once per visitor; one request per second and client, small bodies.
+    haproxy-ingress.github.io/limit-rps: "1"
+    haproxy-ingress.github.io/limit-connections: "5"
+    haproxy-ingress.github.io/proxy-body-size: 16k
+    haproxy-ingress.github.io/hsts-max-age: "31536000"
 spec:
   ingressClassName: haproxy
   tls:
