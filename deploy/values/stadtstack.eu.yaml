@@ -4,5 +4,5 @@ hosts:
     - www.stadtstack.eu
 image:
   repository: ghcr.io/giraeffleaeffle/stadtstack-site
-  # Stadtstack contact email update, image workflow 44622289462, source a07aa23f1eb15df6707442a131cb4fb027241643.
-  digest: "sha256:f60fff3b25e9d6fa594c484a917beaae498c47f8d1d0536f170bb0a0a3028f75"
+  # nginx 1.30.9-r0 (security fixes), image workflow 49284272615, source 4f88b7c5fa35af78036724c0d7ed6159b1bda401.
+  digest: "sha256:47731303329bf3dddec59ad19c6954a85cfb184c7bc0cfe51f139763c2cc840f"
