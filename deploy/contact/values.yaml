@@ -1,6 +1,7 @@
 image:
   repository: "ghcr.io/giraeffleaeffle/stadtstack-contact"
-  digest: "sha256:e1a709c9eeda69a9ac64133cc30c9ff38fbd1215f7ce04cce2803c5b2b6665cf"
+  # contact-image.yml run 49288656610 (workflow_dispatch) on 92a61d6: runtime image without npm/npx/corepack.
+  digest: "sha256:71b4664b0b019ad9468cd25c1cfb9c8f7b99048cbcdad63dcc65f0b178273514"
 secretName: stadtstack-contact-inbox
 storage:
   size: 1Gi
