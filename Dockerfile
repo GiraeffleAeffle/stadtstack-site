@@ -17,7 +17,7 @@ RUN apk del --no-network \
     nginx-module-image-filter \
     nginx-module-njs \
     nginx-module-xslt && \
-    apk add --no-cache brotli-libs=1.2.1-r0 nginx=1.30.7-r0
+    apk add --no-cache brotli-libs=1.2.1-r0 nginx=1.30.9-r0
 COPY --from=build /app/out/ /usr/share/nginx/html/
 COPY --from=build /app/.next/export-nginx.conf /etc/nginx/nginx.conf
 USER 101
