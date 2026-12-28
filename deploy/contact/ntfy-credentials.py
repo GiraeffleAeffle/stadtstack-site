@@ -18,13 +18,13 @@ then subscribe to contact. A token-capable client may use the token instead.
 Never retrieve with `security ... -w`, shell substitutions, logs, screenshots,
 URLs or clipboard automation. This helper never displays either credential.
 
-Supported v2.29.0 configuration is comma-separated user:hash:user,
+Supported v2.39.0 configuration is comma-separated user:hash:user,
 user:topic:ro/wo and user:tk_<29 characters>:label. Source references:
 https://docs.ntfy.sh/config/#users-via-the-config
 https://docs.ntfy.sh/config/#acl-entries-via-the-config
 https://docs.ntfy.sh/config/#tokens-via-the-config
-https://github.com/binwiederhier/ntfy/blob/v2.29.0/cmd/serve.go
-https://github.com/binwiederhier/ntfy/blob/v2.29.0/user/util.go
+https://github.com/binwiederhier/ntfy/blob/v2.39.0/cmd/serve.go
+https://github.com/binwiederhier/ntfy/blob/v2.39.0/user/util.go
 """
 import argparse
 import base64
@@ -49,7 +49,7 @@ NTFY_SECRET = "stadtstack-contact-ntfy"
 OWNER_SERVICE = "org.stadtstack.ntfy.owner"
 PUBLISHER_SERVICE = "org.stadtstack.ntfy.bootstrap"
 ENDPOINT = "https://ntfy.stadtstack.eu"
-NTFY_DIGEST = "sha256:4c599cf0818965782f93f652bd843e92714992e84d6b88ad17713dc0951cda1f"
+NTFY_DIGEST = "sha256:0d9454429e6ae94723076da75068319e9ad6a9a0d1a4cf73004ba9f21a48e16d"
 ACCESS = "owner:contact:ro,contact:contact:wo"
 require = release.require
 
@@ -57,7 +57,7 @@ require = release.require
 
 
 def new_token():
-    # v2.29.0 ValidToken requires tk_ plus exactly 29 URL-safe characters.
+    # v2.39.0 ValidToken requires tk_ plus exactly 29 URL-safe characters.
     return "tk_" + "".join(secrets.choice(string.ascii_letters + string.digits) for _ in range(29))
 
 
@@ -185,7 +185,7 @@ def main():
         raise release.Refusal("An owner-reviewed local Python bcrypt installation is required; none is installed automatically.") from error
     evidence = release.validate_evidence(args)
     require(evidence["notification"]["ntfyImageDigest"] == NTFY_DIGEST,
-            "Bootstrap syntax is reviewed for the exact pinned official ntfy v2.29.0 image only.")
+            "Bootstrap syntax is reviewed for the exact pinned official ntfy v2.39.0 image only.")
     require(release.text(["git", "rev-parse", "HEAD"], cwd=release.ROOT) == args.source,
             "Bootstrap must run from the approved workflow source commit.")
     require(not release.text(["git", "status", "--porcelain", "--untracked-files=no"], cwd=release.ROOT),

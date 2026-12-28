@@ -27,12 +27,12 @@ USER = 'pipeline-publisher'
 TOPIC = 'pipeline'
 ENDPOINT = 'https://ntfy.stadtstack.eu'
 KEYCHAIN_SERVICE = 'org.stadtstack.ntfy.pipeline-publisher'
-IMAGE = 'docker.io/binwiederhier/ntfy@sha256:4c599cf0818965782f93f652bd843e92714992e84d6b88ad17713dc0951cda1f'
+IMAGE = 'docker.io/binwiederhier/ntfy@sha256:0d9454429e6ae94723076da75068319e9ad6a9a0d1a4cf73004ba9f21a48e16d'
 # Each accepted runtime digest is cryptographically resolved from the pinned official index.
 RUNTIME_DIGESTS = {
-    'sha256:4c599cf0818965782f93f652bd843e92714992e84d6b88ad17713dc0951cda1f',
-    'sha256:2384ab26a175f11c90244236e4a1bea7c12ba81273a9c3364461d739a15ad882',
-    'sha256:2a9ce4a61de215b23367af546f72e2f2a42cd0ba3573408cc0006f7096b4b6f1',
+    'sha256:0d9454429e6ae94723076da75068319e9ad6a9a0d1a4cf73004ba9f21a48e16d',
+    'sha256:7d9f1d01c0e353e0e562f70e3551a61552057aa4c7353500d6c506e636caadb4',
+    'sha256:abc37bb1bab45db5060c93170083bfd5045de9491728d257ed426059bc0edd25',
 }
 CLUSTER_UID = '7bc769bc-e860-4d54-a0d5-d426f3a52420'
 GENERIC_TEST = 'Stadtstack Pipeline: Testbenachrichtigung'

@@ -12,8 +12,8 @@ ntfy:
   storageSize: 1Gi
   image:
     repository: docker.io/binwiederhier/ntfy
-    # Official v2.29.0 multi-arch index; still requires owner release review.
-    digest: sha256:4c599cf0818965782f93f652bd843e92714992e84d6b88ad17713dc0951cda1f
+    # Official v2.39.0 multi-arch index (28.12.: permissions, tokens and data checked against 2.29.0); still requires owner release review.
+    digest: sha256:0d9454429e6ae94723076da75068319e9ad6a9a0d1a4cf73004ba9f21a48e16d
   resources:
     requests: { cpu: 10m, memory: 32Mi }
     limits: { cpu: 100m, memory: 128Mi }
